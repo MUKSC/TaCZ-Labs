@@ -2,14 +2,14 @@
 //
 //import net.minecraft.world.entity.player.Player;
 //import net.minecraftforge.event.TickEvent;
-//import net.minecraftforge.eventbus.api.SubscribeEvent;
+//import net.neoforged.fml.common.EventBusSubscriber;
 //import net.minecraftforge.fml.common.Mod;
 //
 //import java.util.HashMap;
 //import java.util.Map;
 //import java.util.UUID;
 //
-//@Mod.EventBusSubscriber
+//@EventBusSubscriber
 //public class FallTracker {
 //
 //    // 每个玩家的下落信息（tick 数、起始 Y 坐标）

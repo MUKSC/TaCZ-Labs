@@ -4,13 +4,9 @@ import me.shedaniel.clothconfig2.api.ConfigBuilder;
 import me.shedaniel.clothconfig2.api.ConfigEntryBuilder;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.client.ConfigScreenHandler;
-import net.minecraftforge.fml.ModLoadingContext;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
-@SuppressWarnings("removal")
-@OnlyIn(Dist.CLIENT)
 public class ClothConfig {
     public static Screen createConfigScreen(Screen parent){
         ConfigBuilder builder = ConfigBuilder.create()
@@ -25,10 +21,10 @@ public class ClothConfig {
         return builder.build();
     }
 
-    public static void register(){
-        ModLoadingContext.get().registerExtensionPoint(
-                ConfigScreenHandler.ConfigScreenFactory.class,
-                () -> new ConfigScreenHandler.ConfigScreenFactory((client, parent) -> createConfigScreen(parent))
+    public static void register(ModContainer container){
+        container.registerExtensionPoint(
+                IConfigScreenFactory.class,
+                (x, parent) -> createConfigScreen(parent)
         );
     }
 }

@@ -37,14 +37,12 @@ public class DeprecatedCrosshairRenderer {
         float bottom = Math.max(y1, y2);
 
         Tesselator tesselator = Tesselator.getInstance();
-        BufferBuilder buffer = tesselator.getBuilder();
-
-        buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
-        buffer.vertex(left, bottom, 0).color(r, g, b, a).endVertex();
-        buffer.vertex(right, bottom, 0).color(r, g, b, a).endVertex();
-        buffer.vertex(right, top, 0).color(r, g, b, a).endVertex();
-        buffer.vertex(left, top, 0).color(r, g, b, a).endVertex();
-        tesselator.end();
+        BufferBuilder buffer = tesselator.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+        buffer.addVertex(left, bottom, 0).setColor(r, g, b, a);
+        buffer.addVertex(right, bottom, 0).setColor(r, g, b, a);
+        buffer.addVertex(right, top, 0).setColor(r, g, b, a);
+        buffer.addVertex(left, top, 0).setColor(r, g, b, a);
+        BufferUploader.drawWithShader(buffer.buildOrThrow());
     }
 
     /**
@@ -62,8 +60,7 @@ public class DeprecatedCrosshairRenderer {
         //设置正确的着色器
         RenderSystem.setShader(GameRenderer::getPositionColorShader);
 
-        BufferBuilder buffer = Tesselator.getInstance().getBuilder();
-        buffer.begin(VertexFormat.Mode.LINE_STRIP, DefaultVertexFormat.POSITION_COLOR);
+        BufferBuilder buffer = Tesselator.getInstance().begin(VertexFormat.Mode.LINE_STRIP, DefaultVertexFormat.POSITION_COLOR);
 
         for (int i = 0; i <= segments; i++) {
             float angle = startAngle + (endAngle - startAngle) * i / segments;
@@ -71,10 +68,10 @@ public class DeprecatedCrosshairRenderer {
             double y = cy + Math.sin(Math.toRadians(angle)) * radius;
 
             //使用 0 作为 Z 值可能被遮挡，如果仍然看不见，尝试改成 400
-            buffer.vertex(matrix, (float)x, (float)y, 0).color(r, g, b, a).endVertex();
+            buffer.addVertex(matrix, (float)x, (float)y, 0).setColor(r, g, b, a);
         }
 
-        BufferUploader.drawWithShader(buffer.end());
+        BufferUploader.drawWithShader(buffer.buildOrThrow());
     }
 
 

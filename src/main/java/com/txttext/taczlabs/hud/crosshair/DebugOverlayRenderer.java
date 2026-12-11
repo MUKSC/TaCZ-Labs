@@ -5,13 +5,13 @@
 //import net.minecraft.client.gui.Font;
 //import net.minecraft.client.player.LocalPlayer;
 //import net.minecraft.world.entity.player.Player;
-//import net.minecraftforge.api.distmarker.Dist;
+//import net.neoforged.api.distmarker.Dist;
 //import net.minecraftforge.client.event.RenderGuiOverlayEvent;
-//import net.minecraftforge.eventbus.api.SubscribeEvent;
+//import net.neoforged.fml.common.EventBusSubscriber;
 //import net.minecraftforge.fml.common.Mod;
 //
 ////调试类，在左上角显示玩家状态
-//@Mod.EventBusSubscriber(value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
+//@EventBusSubscriber(value = Dist.CLIENT, bus = EventBusSubscriber.Bus.FORGE)
 //public class DebugOverlayRenderer {
 //
 //    @SubscribeEvent

@@ -52,14 +52,12 @@ public abstract class AbstractCrosshair {
         float bottom = Math.max(y1, y2);
 
         Tesselator tesselator = Tesselator.getInstance();
-        BufferBuilder buffer = tesselator.getBuilder();
-
-        buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
-        buffer.vertex(left, bottom, 0).color(r, g, b, a).endVertex();
-        buffer.vertex(right, bottom, 0).color(r, g, b, a).endVertex();
-        buffer.vertex(right, top, 0).color(r, g, b, a).endVertex();
-        buffer.vertex(left, top, 0).color(r, g, b, a).endVertex();
-        tesselator.end();
+        BufferBuilder buffer = tesselator.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+        buffer.addVertex(left, bottom, 0).setColor(r, g, b, a);
+        buffer.addVertex(right, bottom, 0).setColor(r, g, b, a);
+        buffer.addVertex(right, top, 0).setColor(r, g, b, a);
+        buffer.addVertex(left, top, 0).setColor(r, g, b, a);
+        BufferUploader.drawWithShader(buffer.buildOrThrow());
     }
 
 
@@ -87,8 +85,7 @@ public abstract class AbstractCrosshair {
         float b = argb.get(3);
 
         Tesselator tesselator = Tesselator.getInstance();
-        BufferBuilder buffer = tesselator.getBuilder();
-        buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+        BufferBuilder buffer = tesselator.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
 
         // 羽化宽度，通常 0.5 到 1.0 像素就能达到完美的抗锯齿效果
         float feather = 1.0f;
@@ -124,25 +121,25 @@ public abstract class AbstractCrosshair {
             float x2InF = cx + cos2 * inFringe; float y2InF = cy + sin2 * inFringe;
 
             // === 1. 绘制外层羽化 (Alpha: 0 -> a) ===
-            buffer.vertex(x1OutF, y1OutF, 0).color(r, g, b, 0f).endVertex();
-            buffer.vertex(x1MainO, y1MainO, 0).color(r, g, b, a).endVertex();
-            buffer.vertex(x2MainO, y2MainO, 0).color(r, g, b, a).endVertex();
-            buffer.vertex(x2OutF, y2OutF, 0).color(r, g, b, 0f).endVertex();
+            buffer.addVertex(x1OutF, y1OutF, 0).setColor(r, g, b, 0f);
+            buffer.addVertex(x1MainO, y1MainO, 0).setColor(r, g, b, a);
+            buffer.addVertex(x2MainO, y2MainO, 0).setColor(r, g, b, a);
+            buffer.addVertex(x2OutF, y2OutF, 0).setColor(r, g, b, 0f);
 
             // === 2. 绘制核心实体 (Alpha: a -> a) ===
-            buffer.vertex(x1MainO, y1MainO, 0).color(r, g, b, a).endVertex();
-            buffer.vertex(x1MainI, y1MainI, 0).color(r, g, b, a).endVertex();
-            buffer.vertex(x2MainI, y2MainI, 0).color(r, g, b, a).endVertex();
-            buffer.vertex(x2MainO, y2MainO, 0).color(r, g, b, a).endVertex();
+            buffer.addVertex(x1MainO, y1MainO, 0).setColor(r, g, b, a);
+            buffer.addVertex(x1MainI, y1MainI, 0).setColor(r, g, b, a);
+            buffer.addVertex(x2MainI, y2MainI, 0).setColor(r, g, b, a);
+            buffer.addVertex(x2MainO, y2MainO, 0).setColor(r, g, b, a);
 
             // === 3. 绘制内层羽化 (Alpha: a -> 0) ===
-            buffer.vertex(x1MainI, y1MainI, 0).color(r, g, b, a).endVertex();
-            buffer.vertex(x1InF, y1InF, 0).color(r, g, b, 0f).endVertex();
-            buffer.vertex(x2InF, y2InF, 0).color(r, g, b, 0f).endVertex();
-            buffer.vertex(x2MainI, y2MainI, 0).color(r, g, b, a).endVertex();
+            buffer.addVertex(x1MainI, y1MainI, 0).setColor(r, g, b, a);
+            buffer.addVertex(x1InF, y1InF, 0).setColor(r, g, b, 0f);
+            buffer.addVertex(x2InF, y2InF, 0).setColor(r, g, b, 0f);
+            buffer.addVertex(x2MainI, y2MainI, 0).setColor(r, g, b, a);
         }
 
-        tesselator.end();
+        buffer.buildOrThrow();
     }
 
     /**

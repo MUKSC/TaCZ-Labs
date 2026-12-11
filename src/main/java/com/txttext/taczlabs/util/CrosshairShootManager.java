@@ -3,9 +3,9 @@ package com.txttext.taczlabs.util;
 import com.tacz.guns.api.event.common.GunShootEvent;
 import com.tacz.guns.resource.pojo.data.gun.GunRecoilKeyFrame;
 import com.txttext.taczlabs.config.fileconfig.HudConfig;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import com.tacz.guns.api.TimelessAPI;
 import com.tacz.guns.api.entity.IGunOperator;
 import com.tacz.guns.api.item.IGun;
@@ -15,7 +15,7 @@ import com.tacz.guns.resource.pojo.data.gun.GunData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
-@Mod.EventBusSubscriber(value = Dist.CLIENT)
+@EventBusSubscriber(value = Dist.CLIENT)
 public class CrosshairShootManager {
     //准星加大小的动态活值，公开给渲染层读取和修改
     public static float currentShootPenalty = 0f;

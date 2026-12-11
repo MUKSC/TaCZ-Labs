@@ -9,7 +9,7 @@ import me.shedaniel.clothconfig2.api.ConfigBuilder;
 import me.shedaniel.clothconfig2.api.ConfigCategory;
 import me.shedaniel.clothconfig2.api.ConfigEntryBuilder;
 import net.minecraft.network.chat.Component;
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -341,7 +341,7 @@ public class HudClothConfig {
             List<AbstractConfigListEntry<?>> list,
             String name,
             String toolTip,
-            ForgeConfigSpec.DoubleValue value,
+            ModConfigSpec.DoubleValue value,
             int defaultValue,
             int min,
             int max
@@ -354,4 +354,3 @@ public class HudClothConfig {
 
     }
 }
-

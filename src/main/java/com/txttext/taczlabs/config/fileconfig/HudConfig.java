@@ -3,54 +3,54 @@ package com.txttext.taczlabs.config.fileconfig;
 import com.txttext.taczlabs.hud.crosshair.CrosshairRender;
 import com.txttext.taczlabs.hud.crosshair.CrosshairType;
 import com.txttext.taczlabs.hud.crosshair.DotStyle;
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 import java.util.List;
 
 /**客户端的 HUD 配置*/
 public class HudConfig {
-    public static ForgeConfigSpec.BooleanValue ENABLE_TL_CROSSHAIR;//是否启用本模组的准星
+    public static ModConfigSpec.BooleanValue ENABLE_TL_CROSSHAIR;//是否启用本模组的准星
 
-    //public static ForgeConfigSpec.BooleanValue inaccuracySpread;//严格按照真实扩散值作为准星扩散
-    public static ForgeConfigSpec.EnumValue<CrosshairRender.SpreadType> spreadTypes;
+    //public static ModConfigSpec.BooleanValue inaccuracySpread;//严格按照真实扩散值作为准星扩散
+    public static ModConfigSpec.EnumValue<CrosshairRender.SpreadType> spreadTypes;
     /*全局设置*/
-    public static ForgeConfigSpec.IntValue color;//准星颜色值（RGBA HEX）
-    public static ForgeConfigSpec.IntValue R;//准星颜色值（RGBA）
-    public static ForgeConfigSpec.IntValue G;//准星颜色值（RGBA）
-    public static ForgeConfigSpec.IntValue B;//准星颜色值（RGBA）
-    public static ForgeConfigSpec.IntValue A;//准星颜色值（RGBA）
+    public static ModConfigSpec.IntValue color;//准星颜色值（RGBA HEX）
+    public static ModConfigSpec.IntValue R;//准星颜色值（RGBA）
+    public static ModConfigSpec.IntValue G;//准星颜色值（RGBA）
+    public static ModConfigSpec.IntValue B;//准星颜色值（RGBA）
+    public static ModConfigSpec.IntValue A;//准星颜色值（RGBA）
     //
-    public static ForgeConfigSpec.IntValue shadowAlpha;//阴影不透明度
-    public static ForgeConfigSpec.IntValue shadowOffset;//阴影偏移量
-    public static ForgeConfigSpec.IntValue maxSpread;//最大准星扩散半径
-    public static ForgeConfigSpec.IntValue animSpeed;//动画速度
-    public static ForgeConfigSpec.BooleanValue shootingSpread;//开火扩散
+    public static ModConfigSpec.IntValue shadowAlpha;//阴影不透明度
+    public static ModConfigSpec.IntValue shadowOffset;//阴影偏移量
+    public static ModConfigSpec.IntValue maxSpread;//最大准星扩散半径
+    public static ModConfigSpec.IntValue animSpeed;//动画速度
+    public static ModConfigSpec.BooleanValue shootingSpread;//开火扩散
     //
-    public static ForgeConfigSpec.EnumValue<CrosshairType> pistolCrosshair;//手枪准星
-    public static ForgeConfigSpec.EnumValue<CrosshairType> smgCrosshair;//冲锋枪准星
-    public static ForgeConfigSpec.EnumValue<CrosshairType> rifleCrosshair;//步枪准星
-    public static ForgeConfigSpec.EnumValue<CrosshairType> mgCrosshair;//机枪准星
-    public static ForgeConfigSpec.EnumValue<CrosshairType> shotgunCrosshair;//霰弹枪准星
-    public static ForgeConfigSpec.EnumValue<CrosshairType> sniperCrosshair;//狙击枪准星
-    public static ForgeConfigSpec.EnumValue<CrosshairType> rpgCrosshair;//重武器准星
-    public static ForgeConfigSpec.ConfigValue<List<? extends String>> customCrosshairs;//自定义名单（需要 GunID）
-    public static ForgeConfigSpec.EnumValue<DotStyle> dotStyle;//点样式
+    public static ModConfigSpec.EnumValue<CrosshairType> pistolCrosshair;//手枪准星
+    public static ModConfigSpec.EnumValue<CrosshairType> smgCrosshair;//冲锋枪准星
+    public static ModConfigSpec.EnumValue<CrosshairType> rifleCrosshair;//步枪准星
+    public static ModConfigSpec.EnumValue<CrosshairType> mgCrosshair;//机枪准星
+    public static ModConfigSpec.EnumValue<CrosshairType> shotgunCrosshair;//霰弹枪准星
+    public static ModConfigSpec.EnumValue<CrosshairType> sniperCrosshair;//狙击枪准星
+    public static ModConfigSpec.EnumValue<CrosshairType> rpgCrosshair;//重武器准星
+    public static ModConfigSpec.ConfigValue<List<? extends String>> customCrosshairs;//自定义名单（需要 GunID）
+    public static ModConfigSpec.EnumValue<DotStyle> dotStyle;//点样式
 
     /*局部设置*/
-    public static ForgeConfigSpec.IntValue crosshairRadius;//准星基础半径（十字准星）
-    public static ForgeConfigSpec.IntValue crosshairLength;//准星长度（十字准星）
-    public static ForgeConfigSpec.IntValue crosshairWidth;//准星宽度（十字准星）
-    public static ForgeConfigSpec.IntValue rectCrosshairRadius;//准星基础半径（方形准星）
-    public static ForgeConfigSpec.IntValue rectCrosshairLength;//准星长度（方形准星）
-    public static ForgeConfigSpec.IntValue rectCrosshairWidth;//准星宽度（方形准星）
-    public static ForgeConfigSpec.IntValue rightAngleCrosshairRadius;//准星基础半径（直角准星）
-//    public static ForgeConfigSpec.IntValue rightAngleCrosshairLength;//准星长度（直角准星）
-    public static ForgeConfigSpec.IntValue rightAngleCrosshairWidth;//准星宽度（直角准星）
-    public static ForgeConfigSpec.IntValue arcCrosshairRadius;//准星基础半径（括号准星）
-    public static ForgeConfigSpec.IntValue arcCrosshairLength;//准星长度（括号准星）
-    public static ForgeConfigSpec.IntValue arcCrosshairWidth;//准星长度（括号准星）
+    public static ModConfigSpec.IntValue crosshairRadius;//准星基础半径（十字准星）
+    public static ModConfigSpec.IntValue crosshairLength;//准星长度（十字准星）
+    public static ModConfigSpec.IntValue crosshairWidth;//准星宽度（十字准星）
+    public static ModConfigSpec.IntValue rectCrosshairRadius;//准星基础半径（方形准星）
+    public static ModConfigSpec.IntValue rectCrosshairLength;//准星长度（方形准星）
+    public static ModConfigSpec.IntValue rectCrosshairWidth;//准星宽度（方形准星）
+    public static ModConfigSpec.IntValue rightAngleCrosshairRadius;//准星基础半径（直角准星）
+//    public static ModConfigSpec.IntValue rightAngleCrosshairLength;//准星长度（直角准星）
+    public static ModConfigSpec.IntValue rightAngleCrosshairWidth;//准星宽度（直角准星）
+    public static ModConfigSpec.IntValue arcCrosshairRadius;//准星基础半径（括号准星）
+    public static ModConfigSpec.IntValue arcCrosshairLength;//准星长度（括号准星）
+    public static ModConfigSpec.IntValue arcCrosshairWidth;//准星长度（括号准星）
 
-    public static void init(ForgeConfigSpec.Builder builder) {
+    public static void init(ModConfigSpec.Builder builder) {
         builder.push("HUD");
 
         /*是否启用本模组的准星*/
